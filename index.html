@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f8dce8">
+  <meta name="description" content="VELVET GIFT — The Little New Year Magazine 2027">
+  <title>VELVET GIFT — The Little New Year Magazine 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <canvas id="magicCanvas" aria-hidden="true"></canvas>
+
+  <!-- Orientation gate: remains usable even when orientation APIs are unavailable. -->
+  <section class="orientation-screen" id="orientationScreen" aria-label="Welcome">
+    <div class="orientation-card">
+      <div class="orientation-stars"><span>✦</span><span>♡</span><span>✧</span></div>
+      <div class="phone-stage">
+        <div class="phone phone-portrait" id="phoneIllustration">
+          <div class="phone-speaker"></div>
+          <div class="phone-screen">
+            <span class="phone-heart">♡</span>
+            <span class="phone-sparkle">✧</span>
+            <span class="phone-tiny-text">a little surprise</span>
+          </div>
+          <div class="phone-home"></div>
+        </div>
+        <span class="orbit orbit-a">✿</span><span class="orbit orbit-b">♡</span>
+        <span class="orbit orbit-c">✦</span>
+      </div>
+      <p class="eyebrow">A tiny world made just for you</p>
+      <h1>Turn your<br><em>little world</em> sideways</h1>
+      <p class="orientation-instruction">TURN YOUR PHONE SIDEWAYS TO ENTER OUR LITTLE WORLD ♡</p>
+      <p class="orientation-hint" id="orientationHint">Rotate your phone to landscape. The magazine will open automatically.</p>
+      <button class="enter-anyway" id="enterAnyway" type="button">I'm on a big screen — enter ♡</button>
+      <div class="orientation-footer">made with a pocketful of love · 2027</div>
+    </div>
+  </section>
+
+  <!-- Opening animation -->
+  <div class="book-opening" id="bookOpening" aria-hidden="true">
+    <div class="opening-book">
+      <div class="opening-page opening-left"></div>
+      <div class="opening-page opening-right"></div>
+      <div class="opening-spine"></div>
+      <div class="opening-bow">🎀</div>
+    </div>
+    <p>your little story is opening...</p>
+  </div>
+
+  <main class="magazine-shell" id="magazineShell" aria-label="Interactive New Year magazine">
+    <header class="reader-toolbar">
+      <div class="brand-lockup"><span class="brand-bow">🎀</span><span>VELVET <b>GIFT</b></span></div>
+      <div class="toolbar-center"><span class="live-dot"></span> THE LITTLE NEW YEAR MAGAZINE <span class="toolbar-year">2027</span></div>
+      <div class="toolbar-actions">
+        <button class="icon-button" id="musicButton" aria-label="Toggle background music" title="Music">♫</button>
+        <button class="icon-button" id="soundButton" aria-label="Toggle page sound" title="Page sounds">♪</button>
+        <button class="icon-button" id="coverButton" aria-label="Return to cover" title="Back to cover">⌂</button>
+      </div>
+    </header>
+
+    <section class="reader-stage" id="readerStage">
+      <div class="book-shadow"></div>
+      <div class="book" id="book">
+        <div class="book-spine-shadow"></div>
+        <div class="page-stack page-stack-left"></div>
+        <div class="page-stack page-stack-right"></div>
+        <div class="book-pages" id="bookPages">
+          <!-- Page 1: front cover -->
+          <article class="page page-cover" data-page="0" aria-label="Front cover">
+            <div class="page-paper">
+              <div class="cover-topline"><span>THE MOST ADORABLE EDITION</span><span>VOL. 01 · NO. 2027</span></div>
+              <div class="cover-decoration cover-cloud cloud-left">☁</div>
+              <div class="cover-decoration cover-cloud cloud-right">☁</div>
+              <div class="cover-sparkle sparkle-one">✦</div><div class="cover-sparkle sparkle-two">✧</div>
+              <div class="cover-bunny">🐰</div>
+              <div class="cover-title-wrap">
+                <p class="cover-kicker">a little bit of magic, a whole lot of love</p>
+                <h1 class="cover-title">VELVET<br><span>GIFT</span></h1>
+                <div class="cover-ribbon">THE LITTLE NEW YEAR MAGAZINE</div>
+                <div class="cover-year">2027</div>
+              </div>
+              <div class="cover-bottom">
+                <span>♡ A NEW CHAPTER BEGINS ♡</span>
+                <span>OPEN ME, PLEASE!</span>
+              </div>
+              <div class="cover-sticker sticker-bear">🧸</div>
+              <div class="cover-sticker sticker-flower">🌼</div>
+              <div class="cover-sticker sticker-star">⭐</div>
+              <div class="cover-page-number">01</div>
+              <button class="cover-open-corner" data-next aria-label="Open magazine">↗</button>
+            </div>
+          </article>
+
+          <!-- Page 2: welcome letter -->
+          <article class="page page-welcome" data-page="1" aria-label="Welcome letter">
+            <div class="page-paper">
+              <div class="page-label">01 — A NOTE FOR YOU</div>
+              <div class="welcome-heading"><span class="tiny-flower">✿</span><h2>Dear, my<br><em>favorite human.</em></h2></div>
+              <div class="letter-paper">
+                <div class="letter-tape"></div>
+                <p class="handwritten">Hiii, sunshine! ♡</p>
+                <p>Before the year turns its page, I made this tiny magazine for you. It is filled with little things, soft memories, silly moments, and wishes that I hope will follow you wherever 2027 takes you.</p>
+                <p>Think of every page as a small hug. Take your time, tap the cute things, and don't forget to smile. This whole little universe is yours.</p>
+                <p class="handwritten letter-sign">With all my love,<br>Your favorite person ♡</p>
+              </div>
+              <div class="welcome-bunny">🐇</div><div class="welcome-cloud">☁️</div>
+              <div class="page-footer"><span>TURN THE PAGE, SWEETHEART</span><span>02</span></div>
+            </div>
+          </article>
+
+          <!-- Page 3: memories -->
+          <article class="page page-memories" data-page="2" aria-label="Our little memories">
+            <div class="page-paper">
+              <div class="page-label">02 — LITTLE TREASURES</div>
+              <h2 class="editorial-title">Our little <em>memories</em></h2>
+              <p class="page-subtitle">tiny moments, forever keepsakes</p>
+              <div class="polaroid-board">
+                <button class="polaroid polaroid-one photo-trigger" data-caption="A day worth keeping ♡" aria-label="Open memory photo one">
+                  <span class="photo-art photo-art-one"><span>🌷</span><i>♡</i></span><span class="polaroid-caption">the softest days</span>
+                </button>
+                <button class="polaroid polaroid-two photo-trigger" data-caption="My favorite little adventure" aria-label="Open memory photo two">
+                  <span class="photo-art photo-art-two"><span>🎠</span><i>✦</i></span><span class="polaroid-caption">our tiny adventures</span>
+                </button>
+                <button class="polaroid polaroid-three photo-trigger" data-caption="A memory wrapped in sunshine" aria-label="Open memory photo three">
+                  <span class="photo-art photo-art-three"><span>🌸</span><i>☀</i></span><span class="polaroid-caption">sunshine in a frame</span>
+                </button>
+                <button class="polaroid polaroid-four photo-trigger" data-caption="The kind of moment I replay" aria-label="Open memory photo four">
+                  <span class="photo-art photo-art-four"><span>🧸</span><i>♡</i></span><span class="polaroid-caption">little things, big love</span>
+                </button>
+              </div>
+              <div class="memory-note">“If I could keep one thing from every day,<br>it would be the moments with you.”</div>
+              <span class="memory-sticker">📎</span><span class="memory-heart">♡</span>
+              <div class="page-footer"><span>KEEP THESE CLOSE</span><span>03</span></div>
+            </div>
+          </article>
+
+          <!-- Page 4: recap -->
+          <article class="page page-recap" data-page="3" aria-label="2026 recap">
+            <div class="page-paper">
+              <div class="page-label">03 — A YEAR IN LITTLE PIECES</div>
+              <h2 class="editorial-title">2026, you were <em>something.</em></h2>
+              <p class="page-subtitle">a scrapbook of chapters we made</p>
+              <div class="timeline">
+                <div class="timeline-item"><span class="timeline-date">JAN — MAR</span><span class="timeline-icon">🌱</span><div><b>Little beginnings</b><p>New pages, new hopes, and a thousand tiny possibilities.</p></div></div>
+                <div class="timeline-item"><span class="timeline-date">APR — JUN</span><span class="timeline-icon">🦋</span><div><b>Growing together</b><p>Learning, laughing, and finding magic in ordinary days.</p></div></div>
+                <div class="timeline-item"><span class="timeline-date">JUL — SEP</span><span class="timeline-icon">🍓</span><div><b>Sweet summer-ish days</b><p>More stories to tell and more reasons to be grateful.</p></div></div>
+                <div class="timeline-item"><span class="timeline-date">OCT — DEC</span><span class="timeline-icon">🎀</span><div><b>One more page</b><p>Ending the year with a heart full of little treasures.</p></div></div>
+              </div>
+              <div class="recap-stamp">2026<br><small>kept in<br>my heart</small></div>
+              <div class="page-footer"><span>EVERY CHAPTER MATTERS</span><span>04</span></div>
+            </div>
+          </article>
+
+          <!-- Page 5: quiz -->
+          <article class="page page-quiz" data-page="4" aria-label="Little quiz">
+            <div class="page-paper">
+              <div class="page-label">04 — PLAY A LITTLE</div>
+              <h2 class="editorial-title">How well do you know <em>us?</em></h2>
+              <p class="page-subtitle">a teeny tiny quiz · just for fun</p>
+              <div class="quiz-card" id="quizCard">
+                <div class="quiz-progress"><span id="quizProgress">QUESTION 1 / 3</span><span>♡ ♡ ♡</span></div>
+                <h3 id="quizQuestion">What makes an ordinary day feel special?</h3>
+                <div class="quiz-options" id="quizOptions">
+                  <button class="quiz-option" data-answer="wrong">A. A giant pile of homework</button>
+                  <button class="quiz-option" data-answer="correct">B. A little moment shared with you</button>
+                  <button class="quiz-option" data-answer="wrong">C. Running out of snacks</button>
+                </div>
+                <div class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose the answer that feels right ♡</div>
+                <button class="quiz-next" id="quizNext" disabled>Next question →</button>
+              </div>
+              <div class="quiz-mascot">🐻‍❄️</div>
+              <div class="page-footer"><span>NO WRONG WAY TO HAVE FUN</span><span>05</span></div>
+            </div>
+          </article>
+
+          <!-- Page 6: gift -->
+          <article class="page page-gift" data-page="5" aria-label="Open your gift">
+            <div class="page-paper">
+              <div class="page-label">05 — A LITTLE SOMETHING</div>
+              <h2 class="editorial-title">Open your <em>surprise!</em></h2>
+              <p class="page-subtitle">go on... it's been waiting for you</p>
+              <div class="gift-scene">
+                <div class="gift-rays"></div>
+                <button class="gift-box" id="giftBox" aria-label="Open the gift box">
+                  <span class="gift-lid"><i></i></span><span class="gift-body"><i></i></span><span class="gift-bow">🎀</span>
+                </button>
+                <div class="gift-spark gift-spark-a">✦</div><div class="gift-spark gift-spark-b">✧</div>
+                <div class="gift-reveal" id="giftReveal">
+                  <div class="gift-reveal-inner"><span class="gift-reveal-icon">💌</span><h3>A pocketful of wishes</h3><p>May your days be soft, your dreams be brave, and your heart always know how loved it is.</p><span>♡ YOUR 2027 IS GOING TO BLOOM ♡</span></div>
+                </div>
+              </div>
+              <p class="gift-instruction" id="giftInstruction">TAP THE BOX TO UNWRAP YOUR LITTLE GIFT</p>
+              <div class="page-footer"><span>MADE WITH EXTRA SPARKLES</span><span>06</span></div>
+            </div>
+          </article>
+
+          <!-- Page 7: wishes -->
+          <article class="page page-wishes" data-page="6" aria-label="My wishes for you">
+            <div class="page-paper">
+              <div class="page-label">06 — FROM MY HEART</div>
+              <h2 class="editorial-title">My wishes <em>for you.</em></h2>
+              <p class="page-subtitle">little hopes for a brand-new year</p>
+              <div class="wish-cloud">
+                <div class="wish-item wish-a"><span>🌷</span><p>May you find joy in the smallest things.</p></div>
+                <div class="wish-item wish-b"><span>🌙</span><p>May you rest without feeling guilty.</p></div>
+                <div class="wish-item wish-c"><span>🦋</span><p>May your courage grow bigger than your fears.</p></div>
+                <div class="wish-item wish-d"><span>🍰</span><p>May life serve you extra-sweet moments.</p></div>
+                <div class="wish-item wish-e"><span>💗</span><p>And may you always feel loved, especially on quiet days.</p></div>
+              </div>
+              <div class="wish-bottom">A new year. A softer heart. A thousand new reasons to smile.</div>
+              <div class="page-footer"><span>WISHING YOU THE WHOLE SKY</span><span>07</span></div>
+            </div>
+          </article>
+
+          <!-- Page 8: countdown -->
+          <article class="page page-countdown" data-page="7" aria-label="New Year countdown">
+            <div class="page-paper">
+              <div class="page-label">07 — THE MAGIC IS NEAR</div>
+              <div class="countdown-heading"><span>✧ ✦ ✧</span><h2>Ready for<br><em>2027?</em></h2><p>the next little chapter starts in...</p></div>
+              <div class="countdown-display" id="countdownDisplay">
+                <div class="time-unit"><strong id="days">00</strong><span>DAYS</span></div>
+                <i>:</i><div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div>
+                <i>:</i><div class="time-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+                <i>:</i><div class="time-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+              </div>
+              <div class="countdown-message" id="countdownMessage">counting down to a year full of wonder ♡</div>
+              <div class="firework-art">🎆 <span>🎀</span> 🎇</div>
+              <div class="page-footer"><span>HELLO, BRAND-NEW BEGINNINGS</span><span>08</span></div>
+            </div>
+          </article>
+
+          <!-- Page 9: envelope -->
+          <article class="page page-envelope" data-page="8" aria-label="Secret envelope">
+            <div class="page-paper">
+              <div class="page-label">08 — TOP SECRET, JUST FOR YOU</div>
+              <h2 class="editorial-title">Psst... a little <em>secret.</em></h2>
+              <p class="page-subtitle">this letter has been waiting patiently</p>
+              <button class="envelope" id="envelope" aria-label="Open secret envelope">
+                <span class="envelope-back"></span><span class="envelope-letter"><b>My dearest you,</b><br><br>In every version of the future, I hope you remember this: you deserve kindness, beautiful things, and a love that feels like home. Keep being wonderfully you.<br><br><i>Always cheering for you ♡</i></span><span class="envelope-flap"></span><span class="envelope-front"></span><span class="envelope-seal">♡</span>
+              </button>
+              <p class="envelope-hint" id="envelopeHint">TAP THE ENVELOPE TO READ YOUR SECRET NOTE</p>
+              <div class="secret-doodle">✧ ୨୧ ✧</div>
+              <div class="page-footer"><span>SEALED WITH A KISS</span><span>09</span></div>
+            </div>
+          </article>
+
+          <!-- Page 10: final -->
+          <article class="page page-final" data-page="9" aria-label="Final chapter">
+            <div class="page-paper">
+              <div class="final-stars">✦　✧　♡　✧　✦</div>
+              <div class="final-center">
+                <span class="final-bunny">🐰</span>
+                <p class="final-overline">AND THAT'S OUR LITTLE MAGAZINE...</p>
+                <h2>To more<br><em>beautiful tomorrows.</em></h2>
+                <p class="final-copy">Thank you for being part of this little story. May 2027 be gentle with you, surprise you in the sweetest ways, and bring you closer to everything your heart is wishing for.</p>
+                <div class="final-heart">♡</div>
+                <p class="final-signature">the best is yet to bloom.</p>
+              </div>
+              <div class="final-bottom"><span>THE END? NEVER. JUST A NEW BEGINNING.</span><span>10</span></div>
+              <button class="restart-button" id="restartButton">↶ READ AGAIN</button>
+              <div class="final-confetti">🎀 ✨ 🌷 🧸 ✨ 🎀</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="reader-footer">
+      <button class="nav-arrow previous" id="previousButton" aria-label="Previous spread">← <span>BACK</span></button>
+      <div class="progress-area"><div class="progress-track"><span id="progressFill"></span></div><span id="pageCounter">COVER · 01 / 10</span></div>
+      <button class="nav-arrow next" id="nextButton" aria-label="Next spread"><span>NEXT</span> →</button>
+    </footer>
+    <div class="reader-tip">TIP: swipe, use the arrows, or tap a page corner to turn ♡</div>
+  </main>
+
+  <!-- Photo lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Memory preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+    <div class="lightbox-content"><div class="lightbox-art" id="lightboxArt">🌷</div><p id="lightboxCaption">A little memory</p></div>
+  </div>
+
+  <audio id="backgroundMusic" loop preload="none">
+    <!-- Add your own royalty-free MP3 in the project folder and update this source. -->
+    <source src="assets/background-music.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="pageSound" preload="none">
+    <source src="assets/page-flip.mp3" type="audio/mpeg">
+  </audio>
+  <script src="script.js"></script>
+</body>
+</html>
